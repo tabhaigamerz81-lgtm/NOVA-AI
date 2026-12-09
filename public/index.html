@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="NOVA AI - your all-in-one AI assistant for learning, coding, writing and planning.">
+  <title>NOVA AI — Your AI workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><span>NOVA <b>AI</b></span></div>
+      <button class="new-chat" id="newChat"><span>＋</span> New chat</button>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-mode="assistant"><span>✧</span> AI Assistant</button>
+        <button class="nav-item" data-mode="study"><span>▤</span> Study tutor</button>
+        <button class="nav-item" data-mode="code"><span>⌘</span> Code assistant</button>
+        <button class="nav-item" data-mode="translator"><span>文</span> Translator</button>
+        <button class="nav-item" data-mode="writer"><span>✎</span> Writing studio</button>
+        <button class="nav-item" data-mode="quiz"><span>◈</span> Quiz generator</button>
+        <button class="nav-item" data-mode="planner"><span>▦</span> Study planner</button>
+      </nav>
+      <div class="nav-label tools-label">YOUR TOOLS</div>
+      <button class="nav-item" id="notesButton"><span>▧</span> My notes</button>
+      <button class="nav-item" id="pdfButton"><span>▤</span> Ask a PDF</button>
+      <input type="file" id="pdfInput" accept="application/pdf" hidden>
+      <div class="sidebar-bottom">
+        <div class="profile"><div class="avatar">N</div><div><strong>NOVA Workspace</strong><small>Personal assistant</small></div></div>
+        <div class="secure-note">✦ Your API key stays on the server</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuButton" aria-label="Open menu">☰</button>
+        <div class="top-title"><span class="status-dot"></span><span id="topMode">AI Assistant</span></div>
+        <div class="top-actions"><span class="model-pill">✦ Gemini AI</span><button class="icon-btn" id="clearButton" title="Clear conversation">↻</button></div>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="hero-orb"><span>✦</span></div>
+          <div class="eyebrow">YOUR IDEAS, AMPLIFIED</div>
+          <h1>What can I help you<br><em>create today?</em></h1>
+          <p>Ask anything, learn something new, or turn an idea into reality.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Create a 7-day study timetable for my exams."><span>▦</span><b>Build a study plan</b><small>Organize your week</small></button>
+            <button class="suggestion" data-prompt="Explain photosynthesis in simple words with an example."><span>✧</span><b>Learn a topic</b><small>Understand anything</small></button>
+            <button class="suggestion" data-prompt="Write a responsive HTML, CSS and JavaScript login page."><span>⌘</span><b>Write some code</b><small>Build your next project</small></button>
+            <button class="suggestion" data-prompt="Give me 10 useful English vocabulary words with Hindi meanings."><span>文</span><b>Learn a language</b><small>Practice every day</small></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <section class="composer-wrap">
+        <div class="attachment-chip" id="attachmentChip" hidden><span>▤</span><span id="fileName">PDF attached</span><button id="removePdf" aria-label="Remove PDF">×</button></div>
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="Message NOVA..." aria-label="Message NOVA"></textarea>
+          <div class="composer-bottom"><div class="composer-hints"><span>↵ Enter to send</span><span>•</span><span>Shift + Enter for new line</span></div><button class="send-btn" id="sendButton" type="submit" aria-label="Send message">↑</button></div>
+        </form>
+        <p class="disclaimer">NOVA can make mistakes. Verify important information.</p>
+      </section>
+    </main>
+
+    <aside class="notes-panel" id="notesPanel" aria-label="Notes panel">
+      <div class="notes-head"><div><span class="eyebrow">PERSONAL SPACE</span><h2>My notes</h2></div><button class="icon-btn" id="closeNotes">×</button></div>
+      <p class="notes-description">Save ideas and useful answers on this device.</p>
+      <textarea id="notesText" placeholder="Start writing your notes..."></textarea>
+      <div class="notes-foot"><span id="saveStatus">Saved locally</span><button class="small-btn" id="downloadNotes">Download .txt</button></div>
+    </aside>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
